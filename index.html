@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Myuzx research client</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:18px/1.55 system-ui,sans-serif;max-width:42rem;margin:3rem auto;padding:0 1rem;color:#1b1b1b}h1{font-size:1.6rem}code{background:#f0eee8;padding:.1em .3em;border-radius:4px}</style></head>
+<body><h1>Myuzx research client</h1>
+<p>Myuzx is a small, independent music-influence project: a map of who influenced whom, with every link sourced. This page describes the software that sends requests to your service under the names <code>myuzx-research</code> and <code>myuzx-app</code>.</p>
+<h2>What it does</h2>
+<ul><li><code>myuzx-research</code> runs batch lookups for artist facts (country, dates, links, images and their licences) so that each claim on the map can cite a source.</li>
+<li><code>myuzx-app</code> runs on one person's own computer and looks up that person's own account data (for example play counts and album details). It never shares what it reads.</li></ul>
+<h2>How it behaves</h2>
+<ul><li>One request at a time per service, at most one per second, and slower on request.</li>
+<li>It reads your service's rate-limit signals. On a 429 or 503 it backs off, waits out any Retry-After, and stops for a cool-down if the errors continue.</li>
+<li>It caches answers and does not repeat a lookup it already has.</li>
+<li>It identifies itself on every request and uses only public or officially provided interfaces.</li></ul>
+<h2>Contact</h2>
+<p>If the client is causing you trouble, tell us through the <a href="https://myuzx.substack.com">Myuzx publication</a> (its contact link reaches the person who runs this client). We will slow it or stop it.</p>
+</body></html>
